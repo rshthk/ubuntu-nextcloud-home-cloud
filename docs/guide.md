@@ -136,7 +136,7 @@ The schedule has two halves:
 Set Ubuntu's time zone first; systemd calendar timers follow the system's local time. Check it with:
 
 ```bash
- timedatectl
+timedatectl
 ```
 
 Create a one-shot shutdown service:
@@ -205,7 +205,7 @@ For a new deployment, verify these items and record the date and result in the p
 - [ ] BIOS daily wake and Ubuntu scheduled shutdown work on separate days.
 - [ ] An independent backup exists and at least one restore has been tested.
 
-The project owner reports the live setup and functional tests passed. For your own installation, repeat this checklist; the owner's results do not test your hardware, domain, or network.
+The live project host has passed its functional checks, including login, file access, sharing, outside-network access, tunnel health, and power automation. For your own installation, repeat this checklist; the owner's results do not test your hardware, domain, or network.
 
 ## 11. Day-to-day operations
 
