@@ -1,8 +1,12 @@
 # Home Cloud: Nextcloud on Ubuntu Server
 
-A portfolio project documenting a working self-hosted Nextcloud deployment using Ubuntu Server, a custom domain, Cloudflare DNS, and Cloudflare Tunnel. Files stay on the home server; the tunnel publishes the service without router port forwarding.
+A self-hosted file cloud built with Ubuntu Server, Nextcloud, a custom domain, Cloudflare DNS, and Cloudflare Tunnel. Files remain on the home server; the outbound tunnel publishes the service without router port forwarding.
 
-> **Status:** The project owner reports the deployment and functional checks complete, including the power schedule. The guide uses placeholders; adapt every domain, local service, schedule, and firmware step to your own setup.
+## Implementation status
+
+**Complete and working on the project host.** The deployment and functional checks have passed. The completed setup includes the custom hostname, Nextcloud trusted-domain configuration, Cloudflare Tunnel service, and daily power automation using BIOS/UEFI wake plus a scheduled Ubuntu shutdown.
+
+This repository is a reusable guide. Replace cloud.example.com, local service details, and schedule times with values for your own environment.
 
 ## Architecture
 
@@ -17,26 +21,26 @@ flowchart LR
     H --> D
 ```
 
-## Project highlights
+## What this project covers
 
-- Ubuntu Server host with Nextcloud installed as a Snap.
-- Cloudflare-managed DNS and an outbound Cloudflare Tunnel.
-- HTTPS at the public hostname, with Cloudflare managing the edge certificate.
-- Nextcloud trusted-domain configuration and share links.
-- Daily BIOS/UEFI wake and Ubuntu scheduled shutdown automation.
-- Setup, operating, troubleshooting, and verification guidance.
+- Ubuntu Server installation and Nextcloud Snap setup.
+- Domain registration and Cloudflare nameserver configuration.
+- Persistent Cloudflare Tunnel with a public hostname.
+- Nextcloud trusted-domain configuration and HTTPS certificate notes.
+- Daily BIOS/UEFI power-on and Ubuntu scheduled shutdown.
+- Functional verification, routine operation, troubleshooting, and security.
 
 ## Start here
 
-Read the [deployment and operations guide](docs/guide.md). It includes prerequisites, setup sequence, copyable example commands, certificate notes, power automation, verification, troubleshooting, and security guidance.
+Follow the [deployment and operations guide](docs/guide.md) in order. It includes prerequisites, example commands, the BIOS and systemd schedule, certificate information, a verification checklist, and recovery guidance.
 
-## Verification and limitations
+## Operational note
 
-The owner reports that the live deployment and functional checks passed. The guide describes the checks to repeat on another installation; results depend on that host, firmware, domain, and network. A self-hosted service is unavailable when the server, router, or home internet is off. Backups must be stored separately; a tunnel is not a backup.
+A self-hosted cloud is available only while the server, router, and home internet are on. Cloudflare Tunnel provides a network path; it is not file storage or a backup. Keep separate backups and test restoring them.
 
 ## Security
 
-Never commit real tunnel tokens, passwords, recovery codes, private keys, personal files, local IP addresses, or real share links. See [SECURITY.md](SECURITY.md).
+Never commit real tunnel tokens, passwords, recovery codes, private keys, private IP addresses, personal files, or live share links. See [SECURITY.md](SECURITY.md).
 
 ## License
 
